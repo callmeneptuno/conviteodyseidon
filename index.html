@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Casamento: Poseidon & Odisseu</title>
+    <style>
+        /* Estilos globais atualizados */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=MedievalSharp&family=Playfair+Display:wght@400;700&display=swap');
+        
+        :root {
+            --phthalo-green: #193500;
+            --mustard-green: #687D31;
+            --light-gray: #D5D3CC;
+            --deep-space: #406768;
+            --moonstone-blue: #6FA9BB;
+            --gold: #D4AF37;
+            --marble: linear-gradient(to bottom right, #f5f5f0, #e8e8d8, #f5f5f0);
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-gray);
+            font-family: 'Playfair Display', serif;
+            color: #333;
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/rice-paper.png');
+        }
+        
+        /* Efeito de pergaminho divino */
+        .scroll-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: var(--marble);
+            border-radius: 5px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            padding: 50px;
+            border: 20px solid transparent;
+            border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="none" stroke="%23193500" stroke-width="2" d="M0,0 L100,0 L100,100 L0,100 Z" stroke-dasharray="10,5"/></svg>') 30 round;
+            overflow: hidden;
+        }
+        
+        /* Cabeçalho épico */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding: 30px 0;
+        }
+        
+        .header::before, .header::after {
+            content: "";
+            position: absolute;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--moonstone-blue), var(--gold), transparent);
+            width: 80%;
+            left: 10%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .header::before {
+            top: 0;
+        }
+        
+        .header::after {
+            bottom: 0;
+        }
+        
+        h1 {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--deep-space);
+            font-size: 4rem;
+            margin: 20px 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            letter-spacing: 5px;
+            background: linear-gradient(to right, var(--phthalo-green), var(--deep-space));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h2 {
+            font-family: 'MedievalSharp', cursive;
+            color: var(--phthalo-green);
+            font-size: 2.2rem;
+            margin: 40px 0 20px;
+            border-bottom: 2px solid var(--moonstone-blue);
+            padding-bottom: 15px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h2::after {
+            content: "⚯";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--marble);
+            padding: 0 15px;
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+        
+        /* Elementos decorativos divinos */
+        .trident {
+            font-size: 4rem;
+            color: var(--gold);
+            display: inline-block;
+            transform: rotate(-30deg);
+            margin: 0 20px;
+            text-shadow: 3px 3px 5px rgba(0,0,0,0.3);
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.7));
+        }
+        
+        .ship-wheel {
+            font-size: 4rem;
+            color: var(--mustard-green);
+            display: inline-block;
+            transform: rotate(30deg);
+            margin: 0 20px;
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.3));
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 2.5rem;
+            color: var(--gold);
+            letter-spacing: 10px;
+        }
+        
+        /* Conteúdo principal realçado */
+        .content {
+            line-height: 1.8;
+            font-size: 1.2rem;
+            text-align: justify;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .invitation-text {
+            font-style: italic;
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border: 2px double var(--moonstone-blue);
+            border-radius: 10px;
+            box-shadow: inset 0 0 20px rgba(64, 103, 104, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .invitation-text::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="none" stroke="%236FA9BB" stroke-width="0.5" d="M0,0 L100,100 M100,0 L0,100"/></svg>');
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        /* Seções especiais */
+        .details {
+            background-color: rgba(111, 169, 187, 0.15);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            border: 2px solid var(--deep-space);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .details::before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px dashed var(--gold);
+            border-radius: 12px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        
+        .details p {
+            margin: 20px 0;
+            position: relative;
+            padding-left: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .details p::before {
+            content: "✧";
+            color: var(--gold);
+            position: absolute;
+            left: 10px;
+            top: 0;
+            font-size: 1.5rem;
+        }
+        
+        /* Lista de Convidados */
+        .guest-list-container {
+            background: rgba(213, 211, 204, 0.6);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            border: 1px solid var(--mustard-green);
+        }
+        
+        .guest-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .guest-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid var(--deep-space);
+            border-radius: 5px;
+            font-family: 'Playfair Display', serif;
+            background: rgba(255,255,255,0.8);
+        }
+        
+        .guest-form button {
+            background: var(--mustard-green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'MedievalSharp', cursive;
+            transition: all 0.3s;
+        }
+        
+        .guest-form button:hover {
+            background: var(--phthalo-green);
+            transform: translateY(-2px);
+        }
+        
+        #guestList {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .guest-card {
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid var(--moonstone-blue);
+            position: relative;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .guest-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, var(--moonstone-blue), transparent);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Oráculo de Presentes */
+        .oracle-container {
+            background: rgba(25, 53, 0, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            border: 1px solid var(--phthalo-green);
+            text-align: center;
+        }
+        
+        .oracle-button {
+            background: var(--phthalo-green);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .oracle-button:hover {
+            background: var(--deep-space);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .oracle-button::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.5s;
+        }
+        
+        .oracle-button:hover::after {
+            transform: scale(1);
+        }
+        
+        .oracle-result {
+            background: rgba(255,255,255,0.8);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border: 1px dashed var(--gold);
+            font-style: italic;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--phthalo-green);
+            position: relative;
+        }
+        
+        .oracle-result::before {
+            content: ""❝"";
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 3rem;
+            color: rgba(104, 125, 49, 0.2);
+        }
+        
+        .oracle-result::after {
+            content: ""❞"";
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 3rem;
+            color: rgba(104, 125, 49, 0.2);
+        }
+        
+        /* Botões divinos */
+        .button-container {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+        
+        .main-button {
+            background: linear-gradient(to right, var(--moonstone-blue), var(--deep-space));
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'MedievalSharp', cursive;
+            display: inline-block;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .main-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(to right, var(--deep-space), var(--moonstone-blue));
+        }
+        
+        .main-button:active {
+            transform: translateY(1px);
+        }
+        
+        /* Rodapé místico */
+        .footer {
+            text-align: center;
+            margin-top: 70px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 1.3rem;
+            color: var(--deep-space);
+            position: relative;
+            padding-top: 30px;
+        }
+        
+        .footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--moonstone-blue), var(--gold), transparent);
+        }
+        
+        /* Efeitos especiais */
+        .wave-effect {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".15" fill="%23406768"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".25" fill="%23406768"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" opacity=".35" fill="%23406768"/></svg>');
+            background-size: contain;
+            opacity: 0.2;
+            z-index: -1;
+            animation: wave 15s linear infinite;
+        }
+        
+        .gold-leaf {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23D4AF37" d="M50,0 C60,20 80,30 100,50 C80,70 60,80 50,100 C40,80 20,70 0,50 C20,30 40,20 50,0 Z"/></svg>');
+            background-size: contain;
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .scroll-container {
+                margin: 20px;
+                padding: 30px;
+                border-width: 10px;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .trident, .ship-wheel {
+                font-size: 3rem;
+                margin: 0 10px;
+            }
+            
+            .divider {
+                margin: 30px 0;
+            }
+            
+            .guest-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-container">
+        <!-- Efeitos decorativos divinos -->
+        <div class="wave-effect"></div>
+        <div class="gold-leaf" style="top: 100px; left: 5%; transform: rotate(45deg);"></div>
+        <div class="gold-leaf" style="bottom: 150px; right: 10%; transform: rotate(-20deg); width: 80px; height: 80px;"></div>
+        <div class="gold-leaf" style="top: 30%; left: 80%; width: 40px; height: 40px;"></div>
+        
+        <!-- Cabeçalho épico -->
+        <div class="header">
+            <span class="trident">𐃉</span>
+            <h1>POSEIDON <span style="color: var(--gold);">&</span> ODISSEU</h1>
+            <span class="ship-wheel">⚓</span>
+            <p style="font-family: 'MedievalSharp', cursive; color: var(--deep-space); font-size: 1.4rem;">Unem seus destinos sob as bênçãos do Olimpo</p>
+        </div>
+        
+        <div class="divider">✧ ✧ ✧</div>
+        
+        <!-- Conteúdo principal -->
+        <div class="content">
+            <div class="invitation-text">
+                "Por ordem dos deuses do Olimpo, as almas de Poseidon e Odisseu se unem em laço eterno sob as marés."
+            </div>
+            
+            <h2>O Grande Dia</h2>
+            <p>Na sexta-feira que vem, quando a lua cheia se elevar sobre as ondas e as estrelas se alinharem como nos tempos de Homero, celebramos a união divina entre o Senhor dos Mares e o Herói das Mil Jornadas.</p>
+            
+            <div class="details">
+                <p><strong>Data:</strong> Sexta-feira, 8 de Agosto, ao cair da noite</p>
+                <p><strong>Local:</strong> Gruta de Atlântida (coordenadas náuticas serão reveladas aos confirmados)</p>
+                <p><strong>Traje:</strong> Trajes de gala ou de inspiração mitológica</p>
+                <p><strong>Observação:</strong> Mortais descalços serão transformados em corais</p>
+            </div>
+            
+            <!-- Lista de Convidados -->
+            <h2>Panteão de Convidados</h2>
+            <div class="guest-list-container">
+                <p>Inscreva-se para juntar-se à nossa celebração divina:</p>
+                
+                <form class="guest-form" id="guestForm">
+                    <input type="text" id="guestName" placeholder="Seu nome divino" required>
+                    <input type="text" id="guestTitle" placeholder="Seu título (ex: Deus do Vinho)">
+                    <button type="submit">Confirmar Presença</button>
+                </form>
+                
+                <div id="guestList">
+                    <!-- Convidados serão adicionados aqui dinamicamente -->
+                </div>
+            </div>
+            
+            <!-- Oráculo de Presentes -->
+            <h2>Oráculo de Presentes Nupciais</h2>
+            <div class="oracle-container">
+                <p>O oráculo de Delfos revelará o presente perfeito para homenagear os noivos:</p>
+                
+                <button class="oracle-button" id="oracleButton">Consultar o Oráculo</button>
+                
+                <div class="oracle-result" id="oracleResult">
+                    Clique no botão acima para receber uma sugestão divina
+                </div>
+            </div>
+            
+            <h2>O Banquete dos Deuses</h2>
+            <p>Serviremos iguarias dignas do Olimpo: ostras com pétalas de ouro, vinho de âmbar colhido nos jardins de Dionísio, mel de Hera e ambrosia preparada pelas mãos das Graças.</p>
+            
+            <p>Após o banquete, as Musas nos presentearão com canções, e prometemos que as Sereias estarão sob estrita vigilância de Poseidon.</p>
+            
+            <div class="divider">✧ ✧ ✧</div>
+            
+            <div class="button-container">
+                <button class="main-button" id="rsvpButton">Aceito o Desafio dos Deuses</button>
+            </div>
+        </div>
+        
+        <!-- Rodapé místico -->
+        <div class="footer">
+            <p>"Que os ventos de Éolo guiem seu caminho até nós.<br>
+            Falhar em comparecer irritará os deuses... e as sereias."</p>
+        </div>
+    </div>
+
+    <script>
+        // Lista de Convidados
+        const guestForm = document.getElementById('guestForm');
+        const guestList = document.getElementById('guestList');
+        
+        // Array para armazenar convidados (em um app real, isso viria de um banco de dados)
+        let guests = [
+            { name: "Odisseu", title: "Rei de Ítaca" }
+        ];
+        
+        // Função para renderizar a lista de convidados
+        function renderGuestList() {
+            guestList.innerHTML = '';
+            guests.forEach(guest => {
+                const guestCard = document.createElement('div');
+                guestCard.className = 'guest-card';
+                guestCard.innerHTML = `
+                    <strong>${guest.name}</strong>
+                    <div style="color: var(--deep-space); font-size: 0.9rem;">${guest.title}</div>
+                    <div style="font-size: 0.8rem; color: var(--mustard-green); margin-top: 5px;">Confirmado</div>
+                `;
+                guestList.appendChild(guestCard);
+            });
+        }
+        
+        // Adicionar novo convidado
+        guestForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('guestName').value;
+            const title = document.getElementById('guestTitle').value || 'Convidado Divino';
+            
+            guests.push({ name, title });
+            renderGuestList();
+            
+            // Limpar formulário
+            guestForm.reset();
+            
+            // Efeito visual
+            const cards = document.querySelectorAll('.guest-card');
+            const lastCard = cards[cards.length - 1];
+            lastCard.style.animation = 'none';
+            void lastCard.offsetWidth; // Trigger reflow
+            lastCard.style.animation = 'fadeIn 0.5s ease-out';
+        });
+        
+        // Oráculo de Presentes
+        const oracleButton = document.getElementById('oracleButton');
+        const oracleResult = document.getElementById('oracleResult');
+        
+        const giftSuggestions = [
+            "Um tridente dourado para Poseidon",
+            "Mapa estelar das rotas de Odisseu",
+            "Ânfora com água de todos os mares",
+            "Harpa dourada para as Musas",
+            "Livro de feitiços de Circe",
+            "Elmo da invisibilidade de Hades",
+            "Sementes da oliveira de Atena",
+            "Vinho eterno de Dionísio",
+            "Escudo forjado por Hefesto",
+            "Pena de Fênix para boa sorte",
+            "Concha que canta canções de sereia",
+            "Bússola que sempre aponta para Ítaca",
+            "Saco dos ventos de Éolo",
+            "Espelho de Afrodite",
+            "Flechas de prata de Ártemis"
+        ];
+        
+        oracleButton.addEventListener('click', function() {
+            // Efeito de carregamento
+            oracleResult.textContent = "O oráculo está consultando os deuses...";
+            oracleButton.disabled = true;
+            
+            // Simular demora da consulta ao oráculo
+            setTimeout(() => {
+                const randomGift = giftSuggestions[Math.floor(Math.random() * giftSuggestions.length)];
+                oracleResult.innerHTML = `"${randomGift}"`;
+                oracleButton.disabled = false;
+                
+                // Efeito visual
+                oracleResult.style.animation = 'none';
+                void oracleResult.offsetWidth;
+                oracleResult.style.animation = 'fadeIn 0.5s ease-out';
+            }, 1500);
+        });
+        
+        // Botão RSVP
+        const rsvpButton = document.getElementById('rsvpButton');
+        rsvpButton.addEventListener('click', function() {
+            alert('Sua presença foi abençoada pelos deuses! Em breve receberá suas coordenadas náuticas.');
+        });
+        
+        // Renderizar lista inicial
+        renderGuestList();
+    </script>
+</body>
+</html>
